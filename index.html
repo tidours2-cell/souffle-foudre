@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>雷の巻物</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Yuji+Syuku&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  overflow: hidden;
+  color: white;
+  background: #020614;
+}
+
+#video-fond {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -5;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0, 5, 25, 0.72),
+    rgba(0, 0, 0, 0.82)
+  );
+  z-index: -4;
+}
+
+.aura {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.10), transparent 60%);
+  z-index: -3;
+}
+
+.symbole-foudre {
+  position: fixed;
+  top: 52%;
+  left: 50%;
+  width: 540px;
+  max-width: 75vw;
+  opacity: 0.80;
+  transform: translate(-50%, -50%);
+  z-index: -2;
+  pointer-events: none;
+  filter: none;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 240, 170, 0.28);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.08s ease;
+}
+
+#flash-transition {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(255,255,255,1), rgba(255,230,120,0.9), rgba(255,255,255,0.15));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999999;
+}
+
+#flash-transition.actif {
+  animation: eclairTransition 0.65s ease forwards;
+}
+
+@keyframes eclairTransition {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  24% { opacity: 0.18; }
+  38% { opacity: 0.95; }
+  58% { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
+header {
+  text-align: center;
+  padding-top: 5px;
+  position: relative;
+  z-index: 6;
+}
+
+.titre-kanji {
+  width: 550px;
+  max-width: 65vw;
+  display: block;
+  margin: auto;
+  filter: none;
+}
+
+.menu-images {
+  position: fixed;
+  left: 50%;
+  top: 53%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 70px;
+}
+
+.menu-images a {
+  display: block;
+  text-decoration: none;
+}
+
+.menu-images img {
+  height: 550px;
+  width: auto;
+  cursor: pointer;
+  filter: none;
+  transition: transform 0.25s ease;
+}
+
+.menu-images img:hover {
+  transform: translateY(-10px);
+}
+
+@media (max-width: 1100px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .titre-kanji {
+    width: 70vw;
+    max-width: 70vw;
+  }
+
+  .symbole-foudre {
+    width: 350px;
+    opacity: 0.75;
+  }
+
+  .menu-images {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin: 30px auto;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 35px;
+  }
+
+  .menu-images img {
+    height: 260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="video-fond">
+  <source src="orage.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="aura"></div>
+
+<img src="symbole-foudre.png" class="symbole-foudre" alt="Symbole de la foudre">
+
+<div class="flash"></div>
+<div id="flash-transition"></div>
+
+<header>
+  <img src="titre-kanji.png" class="titre-kanji" alt="雷の巻物">
+</header>
+
+<nav class="menu-images">
+
+  <a href="origine.html" class="lien-foudre">
+    <img src="Etiquette 1.png" alt="Origine du souffle">
+  </a>
+
+  <a href="derives.html" class="lien-foudre">
+    <img src="Etiquette 2.png" alt="Dérivés de la foudre">
+  </a>
+
+  <a href="mouvements.html" class="lien-foudre">
+    <img src="Etiquette 3.png" alt="Mouvements de la foudre">
+  </a>
+
+  <a href="code.html" class="lien-foudre">
+    <img src="Etiquette 4.png" alt="Code du souffle">
+  </a>
+
+  <a href="serrement.html" class="lien-foudre">
+    <img src="Etiquette 5.png" alt="Serrement de la foudre">
+  </a>
+
+</nav>
+
+<script>
+const video = document.getElementById("video-fond");
+const flash = document.querySelector(".flash");
+const symbole = document.querySelector(".symbole-foudre");
+const titre = document.querySelector(".titre-kanji");
+const etiquettes = document.querySelectorAll(".menu-images img");
+
+const timings = [
+  { temps: 4.63, duree: 130 },
+  { temps: 4.80, duree: 130 },
+  { temps: 4.93, duree: 160 },
+  { temps: 5.23, duree: 180 },
+  { temps: 5.67, duree: 220 },
+  { temps: 6.33, duree: 420 },
+  { temps: 6.63, duree: 650 }
+];
+
+let dejaDeclenche = [];
+let extinctionActuelle = null;
+
+function activerHalo(duree) {
+  if (extinctionActuelle) {
+    clearTimeout(extinctionActuelle);
+  }
+
+  flash.style.opacity = "0.62";
+
+  symbole.style.filter =
+    "drop-shadow(0 0 20px #ffd700) drop-shadow(0 0 42px white)";
+
+  titre.style.filter =
+    "drop-shadow(0 0 16px #ffd700) drop-shadow(0 0 38px white)";
+
+  etiquettes.forEach(etiquette => {
+    etiquette.style.filter =
+      "drop-shadow(0 0 20px #ffd700) drop-shadow(0 0 42px white)";
+  });
+
+  extinctionActuelle = setTimeout(() => {
+    flash.style.opacity = "0";
+    symbole.style.filter = "none";
+    titre.style.filter = "none";
+
+    etiquettes.forEach(etiquette => {
+      etiquette.style.filter = "none";
+    });
+  }, duree);
+}
+
+video.addEventListener("timeupdate", () => {
+  const temps = video.currentTime;
+
+  timings.forEach((eclair, index) => {
+    if (
+      temps >= eclair.temps &&
+      temps <= eclair.temps + 0.15 &&
+      !dejaDeclenche[index]
+    ) {
+      activerHalo(eclair.duree);
+      dejaDeclenche[index] = true;
+    }
+  });
+
+  if (temps < 0.25) {
+    dejaDeclenche = [];
+  }
+});
+
+const liensFoudre = document.querySelectorAll(".lien-foudre");
+const flashTransition = document.getElementById("flash-transition");
+
+liensFoudre.forEach(lien => {
+  lien.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const destination = this.href;
+
+    flashTransition.classList.remove("actif");
+    void flashTransition.offsetWidth;
+    flashTransition.classList.add("actif");
+
+    setTimeout(() => {
+      window.location.href = destination;
+    }, 520);
+  });
+});
+</script>
+
+</body>
+</html>

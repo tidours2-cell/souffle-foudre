@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code de la Foudre</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Yuji+Syuku&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  color: white;
+  background: #020614;
+  overflow-x: hidden;
+}
+
+#video-fond {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -5;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0, 5, 25, 0.78),
+    rgba(0, 0, 0, 0.88)
+  );
+  z-index: -4;
+}
+
+.aura {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.10), transparent 60%);
+  z-index: -3;
+}
+
+.symbole-foudre {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 145px;
+  opacity: 0.72;
+  z-index: 5;
+  pointer-events: none;
+  transform: none;
+  filter: none;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 240, 170, 0.28);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.08s ease;
+}
+
+#flash-transition {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, white, #ffe98a, rgba(255,255,255,0.15));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999999;
+}
+
+#flash-transition.actif {
+  animation: eclairTransition 0.65s ease forwards;
+}
+
+@keyframes eclairTransition {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  24% { opacity: 0.18; }
+  38% { opacity: 0.95; }
+  58% { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
+header {
+  text-align: center;
+  padding-top: 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.titre-origine {
+  width: 760px;
+  max-width: 85vw;
+  display: block;
+  margin: auto;
+  filter: none;
+  pointer-events: none;
+}
+
+.conteneur {
+  width: 90%;
+  max-width: 1050px;
+  margin: 25px auto 80px;
+  position: relative;
+  z-index: 5;
+}
+
+.parchemin {
+  background:
+    radial-gradient(circle at center, rgba(255,255,230,0.55), transparent 58%),
+    linear-gradient(135deg, #f5dfb3, #d0a45d);
+  color: #2a1600;
+  border: 8px double #8a5a16;
+  border-radius: 18px;
+  padding: 55px;
+  box-shadow:
+    inset 0 0 45px rgba(88,48,0,0.35),
+    0 0 35px #ffd700,
+    0 0 70px rgba(255,255,255,0.35);
+}
+
+.parchemin h2 {
+  font-family: 'Yuji Syuku', 'Noto Serif JP', serif;
+  text-align: center;
+  font-size: 42px;
+  color: #4a2600;
+  margin-bottom: 35px;
+  text-shadow:
+    1px 1px 0 #fff4c8,
+    0 0 12px rgba(255,215,0,0.45);
+}
+
+.parchemin p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  line-height: 2;
+  text-align: justify;
+  margin-bottom: 24px;
+  color: #2a1600;
+  text-shadow:
+    1px 1px 0 rgba(255,255,255,0.25),
+    0 0 1px rgba(60,30,0,0.4);
+  letter-spacing: 0.3px;
+}
+
+.retour-zone {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.retour {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Yuji Syuku', 'Noto Serif JP', serif;
+  font-size: 25px;
+  color: #fff3b0;
+  padding: 14px 35px;
+  border: 2px solid #d6a832;
+  background: rgba(0, 10, 25, 0.65);
+  box-shadow: 0 0 18px #ffd700;
+  transition: 0.25s;
+}
+
+.retour:hover {
+  color: white;
+  background: rgba(255, 215, 0, 0.18);
+}
+
+@media (max-width: 800px) {
+  .symbole-foudre {
+    width: 95px;
+    top: 12px;
+    left: 12px;
+  }
+
+  .titre-origine {
+    width: 95vw;
+    margin-top: 25px;
+  }
+
+  .parchemin {
+    padding: 30px;
+  }
+
+  .parchemin h2 {
+    font-size: 31px;
+  }
+
+  .parchemin p {
+    font-size: 19px;
+    line-height: 1.8;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="video-fond">
+  <source src="orage.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="aura"></div>
+
+<img src="symbole-foudre.png" class="symbole-foudre element-orage" alt="Symbole de la foudre">
+
+<div class="flash"></div>
+<div id="flash-transition"></div>
+
+<header>
+  <img src="Kanji-Code.png" class="titre-origine element-orage" alt="Code de la Foudre">
+</header>
+
+<main class="conteneur">
+
+  <section class="parchemin">
+    <h2>Code de la Foudre</h2>
+
+    <p>
+      Le Souffle de la Foudre n'est pas simplement un art de combat fondé sur la vitesse, depuis sa création, ses pratiquants suivent un ensemble de principes destinés à forger un esprit capable d'agir avec la même précision qu'un éclair traversant le ciel, ces enseignements, transmis au fil des générations, constituent ce que les anciens nomment le Code de la Foudre.
+    </p>
+
+    <p>
+      Celui qui emprunte cette voie doit comprendre qu'un éclair ne doute jamais, lorsqu'il apparaît dans le ciel, il ne revient pas sur sa trajectoire et ne ralentit jamais pour réfléchir à son objectif, de la même manière, le sabreur de la Foudre doit apprendre à prendre une décision et à l'assumer jusqu'à son terme, l'hésitation est considérée comme le premier ennemi du combattant, car une seule seconde de doute suffit à briser la vitesse qui fait sa force.
+    </p>
+
+    <p>
+      Les maîtres enseignent également que la rapidité n'a aucune valeur sans maîtrise, courir plus vite que son adversaire ne sert à rien si l'esprit demeure incapable de contrôler son corps, chaque mouvement doit être exécuté avec précision, chaque respiration doit être mesurée et chaque frappe doit avoir un but, le véritable utilisateur du Souffle de la Foudre ne cherche pas à multiplier les attaques, mais à porter celle qui mettra fin au combat.
+    </p>
+
+    <p>
+      Le Code de la Foudre exige aussi une discipline rigoureuse, les disciples apprennent à répéter les mêmes mouvements des milliers de fois jusqu'à ce qu'ils deviennent naturels, cette répétition incessante forge un corps capable de réagir avant même que l'esprit n'ait le temps de réfléchir, pour les anciens maîtres, la perfection n'est pas un don, mais le résultat d'une pratique constante.
+    </p>
+
+    <p>
+      Un autre principe fondamental affirme que la peur n'est pas une faiblesse, même l'éclair naît au cœur de la tempête, les pratiquants apprennent donc à accepter leurs craintes plutôt qu'à les nier, un guerrier qui reconnaît sa peur peut la dépasser, tandis qu'un guerrier qui la fuit finit par être consumé par elle, le courage ne consiste pas à ne rien ressentir, mais à avancer malgré ce que l'on ressent.
+    </p>
+
+    <p>
+      Enfin, le dernier enseignement du Code de la Foudre est sans doute le plus important, la puissance n'est jamais une fin en soi, les techniques de cette respiration furent créées pour protéger et non pour dominer, un utilisateur qui recherche uniquement la gloire ou la force finit inévitablement par s'écarter du véritable chemin de la Foudre, les anciens disaient qu'un éclair capable de détruire est également capable d'éclairer la nuit, et qu'il appartient au sabreur de choisir lequel de ces deux visages il souhaite incarner.
+    </p>
+
+    <p>
+      Ainsi, le Code de la Foudre ne définit pas seulement la manière de combattre, mais également la manière de vivre, il enseigne la détermination, la maîtrise de soi, le courage face à l'adversité et l'utilisation juste de la puissance, tant que ces principes seront respectés, l'esprit du tonnerre continuera de résonner à travers les générations de sabreurs.
+    </p>
+  </section>
+
+  <div class="retour-zone">
+    <a href="index.html" class="retour lien-foudre element-orage">⟵ Retour au Parchemin</a>
+  </div>
+
+</main>
+
+<script>
+const video = document.getElementById("video-fond");
+const flash = document.querySelector(".flash");
+const elementsOrage = document.querySelectorAll(".element-orage");
+const retour = document.querySelector(".retour");
+
+const timings = [
+  { temps: 4.63, duree: 130 },
+  { temps: 4.80, duree: 130 },
+  { temps: 4.93, duree: 160 },
+  { temps: 5.23, duree: 180 },
+  { temps: 5.67, duree: 220 },
+  { temps: 6.33, duree: 420 },
+  { temps: 6.63, duree: 650 }
+];
+
+let dejaDeclenche = [];
+let extinctionActuelle = null;
+
+function activerHalo(duree) {
+  if (extinctionActuelle) {
+    clearTimeout(extinctionActuelle);
+  }
+
+  flash.style.opacity = "0.55";
+
+  elementsOrage.forEach(element => {
+    element.style.filter =
+      "drop-shadow(0 0 20px #ffd700) drop-shadow(0 0 42px white)";
+  });
+
+  retour.style.boxShadow =
+    "0 0 22px #ffd700, 0 0 42px white";
+
+  extinctionActuelle = setTimeout(() => {
+    flash.style.opacity = "0";
+
+    elementsOrage.forEach(element => {
+      element.style.filter = "none";
+    });
+
+    retour.style.boxShadow = "0 0 18px #ffd700";
+  }, duree);
+}
+
+video.addEventListener("timeupdate", () => {
+  const temps = video.currentTime;
+
+  timings.forEach((eclair, index) => {
+    if (
+      temps >= eclair.temps &&
+      temps <= eclair.temps + 0.15 &&
+      !dejaDeclenche[index]
+    ) {
+      activerHalo(eclair.duree);
+      dejaDeclenche[index] = true;
+    }
+  });
+
+  if (temps < 0.25) {
+    dejaDeclenche = [];
+  }
+});
+
+const liensFoudre = document.querySelectorAll(".lien-foudre");
+const flashTransition = document.getElementById("flash-transition");
+
+liensFoudre.forEach(lien => {
+  lien.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const destination = this.href;
+
+    flashTransition.classList.remove("actif");
+    void flashTransition.offsetWidth;
+    flashTransition.classList.add("actif");
+
+    setTimeout(() => {
+      window.location.href = destination;
+    }, 520);
+  });
+});
+</script>
+
+</body>
+</html>

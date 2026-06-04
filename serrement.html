@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Serment de la Foudre</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Yuji+Syuku&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  color: white;
+  background: #020614;
+  overflow-x: hidden;
+}
+
+#video-fond {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -5;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0, 5, 25, 0.78),
+    rgba(0, 0, 0, 0.88)
+  );
+  z-index: -4;
+}
+
+.aura {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.10), transparent 60%);
+  z-index: -3;
+}
+
+.symbole-foudre {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 145px;
+  opacity: 0.72;
+  z-index: 5;
+  pointer-events: none;
+  transform: none;
+  filter: none;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 240, 170, 0.28);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.08s ease;
+}
+
+#flash-transition {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, white, #ffe98a, rgba(255,255,255,0.15));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999999;
+}
+
+#flash-transition.actif {
+  animation: eclairTransition 0.65s ease forwards;
+}
+
+@keyframes eclairTransition {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  24% { opacity: 0.18; }
+  38% { opacity: 0.95; }
+  58% { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
+header {
+  text-align: center;
+  padding-top: 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.titre-origine {
+  width: 760px;
+  max-width: 85vw;
+  display: block;
+  margin: auto;
+  filter: none;
+  pointer-events: none;
+}
+
+.conteneur {
+  width: 90%;
+  max-width: 1050px;
+  margin: 25px auto 80px;
+  position: relative;
+  z-index: 5;
+}
+
+.parchemin {
+  background:
+    radial-gradient(circle at center, rgba(255,255,230,0.55), transparent 58%),
+    linear-gradient(135deg, #f5dfb3, #d0a45d);
+  color: #2a1600;
+  border: 8px double #8a5a16;
+  border-radius: 18px;
+  padding: 55px;
+  box-shadow:
+    inset 0 0 45px rgba(88,48,0,0.35),
+    0 0 35px #ffd700,
+    0 0 70px rgba(255,255,255,0.35);
+}
+
+.parchemin h2 {
+  font-family: 'Yuji Syuku', 'Noto Serif JP', serif;
+  text-align: center;
+  font-size: 42px;
+  color: #4a2600;
+  margin-bottom: 35px;
+  text-shadow:
+    1px 1px 0 #fff4c8,
+    0 0 12px rgba(255,215,0,0.45);
+}
+
+.parchemin p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  line-height: 2;
+  text-align: justify;
+  margin-bottom: 24px;
+  color: #2a1600;
+  text-shadow:
+    1px 1px 0 rgba(255,255,255,0.25),
+    0 0 1px rgba(60,30,0,0.4);
+  letter-spacing: 0.3px;
+}
+
+.serment-box {
+  margin-top: 45px;
+  padding: 35px;
+  border: 4px double #8a5a16;
+  background: rgba(255, 245, 200, 0.35);
+  box-shadow:
+    inset 0 0 25px rgba(88,48,0,0.25),
+    0 0 25px rgba(255,215,0,0.45);
+}
+
+.serment-box h3 {
+  font-family: 'Yuji Syuku', 'Noto Serif JP', serif;
+  text-align: center;
+  font-size: 36px;
+  color: #4a2600;
+  margin-bottom: 28px;
+  text-shadow:
+    1px 1px 0 #fff4c8,
+    0 0 12px rgba(255,215,0,0.45);
+}
+
+.serment-box p {
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.9;
+}
+
+.serment-final {
+  font-weight: 600;
+  text-align: center;
+}
+
+.retour-zone {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.retour {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Yuji Syuku', 'Noto Serif JP', serif;
+  font-size: 25px;
+  color: #fff3b0;
+  padding: 14px 35px;
+  border: 2px solid #d6a832;
+  background: rgba(0, 10, 25, 0.65);
+  box-shadow: 0 0 18px #ffd700;
+  transition: 0.25s;
+}
+
+.retour:hover {
+  color: white;
+  background: rgba(255, 215, 0, 0.18);
+}
+
+@media (max-width: 800px) {
+  .symbole-foudre {
+    width: 95px;
+    top: 12px;
+    left: 12px;
+  }
+
+  .titre-origine {
+    width: 95vw;
+    margin-top: 25px;
+  }
+
+  .parchemin {
+    padding: 30px;
+  }
+
+  .parchemin h2 {
+    font-size: 31px;
+  }
+
+  .parchemin p {
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .serment-box {
+    padding: 24px;
+  }
+
+  .serment-box h3 {
+    font-size: 29px;
+  }
+
+  .serment-box p {
+    font-size: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="video-fond">
+  <source src="orage.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="aura"></div>
+
+<img src="symbole-foudre.png" class="symbole-foudre element-orage" alt="Symbole de la foudre">
+
+<div class="flash"></div>
+<div id="flash-transition"></div>
+
+<header>
+  <img src="Kanji-Serrement.png" class="titre-origine element-orage" alt="Serment de la Foudre">
+</header>
+
+<main class="conteneur">
+
+  <section class="parchemin">
+    <h2>Serment de la Foudre</h2>
+
+    <p>
+      Le Serment de la Foudre est l'engagement le plus sacré transmis aux disciples qui choisissent d'emprunter la voie du tonnerre, plus qu'une simple promesse, il représente le lien qui unit le sabreur à l'héritage de tous ceux qui ont porté cette respiration avant lui, les maîtres enseignent que la puissance de la Foudre ne peut être confiée qu'à ceux capables d'en comprendre la responsabilité.
+    </p>
+
+    <p>
+      Celui qui prononce ce serment jure de ne jamais utiliser les techniques du Souffle de la Foudre pour satisfaire son orgueil ou dominer les plus faibles, la vitesse accordée par cet art est considérée comme un don dangereux, capable de protéger des innocents comme de semer la destruction, il appartient donc au sabreur de choisir avec sagesse la manière dont il utilisera cette force.
+    </p>
+
+    <p>
+      Le disciple promet également de toujours avancer malgré la peur, car la Foudre ne s'arrête jamais devant l'obscurité des nuages, elle les traverse pour atteindre son objectif, de la même manière, celui qui suit cette voie doit apprendre à affronter ses doutes, ses échecs et ses blessures sans jamais abandonner son chemin.
+    </p>
+
+    <p>
+      Le serment exige aussi le respect des enseignements reçus, les techniques transmises par les anciens maîtres sont le fruit de générations de sacrifices, chaque mouvement, chaque respiration et chaque principe ont été forgés dans le sang et la détermination de ceux qui ont précédé, oublier cet héritage reviendrait à renier l'esprit même du tonnerre.
+    </p>
+
+    <p>
+      Les pratiquants jurent également de protéger leurs compagnons d'armes lorsque cela est nécessaire, un éclair isolé peut être impressionnant, mais une tempête est bien plus redoutable encore, les anciens considéraient que la véritable force ne résidait pas seulement dans la puissance individuelle, mais dans la capacité à se battre pour ceux qui se tiennent à nos côtés.
+    </p>
+
+    <p>
+      Enfin, le dernier engagement est celui que les maîtres considèrent comme le plus important, le disciple jure de rester fidèle à lui-même quelles que soient les épreuves qu'il rencontrera, la Foudre change constamment de forme lorsqu'elle traverse le ciel, mais sa nature demeure toujours la même, de la même manière, un sabreur peut évoluer, gagner en puissance ou découvrir de nouvelles voies, mais il ne doit jamais perdre ce qui définit véritablement son cœur.
+    </p>
+
+    <p>
+      Ainsi, le Serment de la Foudre n'est pas seulement une tradition, il est le fondement spirituel de cette respiration, tant qu'il sera respecté, l'écho du tonnerre continuera de résonner à travers les générations, portant avec lui la volonté, le courage et l'honneur de ceux qui ont choisi de marcher sur la voie de l'éclair.
+    </p>
+
+    <div class="serment-box">
+      <h3>Le Serment de la Foudre</h3>
+
+      <p>Moi, héritier du tonnerre, je jure de ne jamais employer la puissance de la Foudre pour satisfaire mon orgueil ou écraser les plus faibles.</p>
+
+      <p>Je jure d'avancer même lorsque la peur étreint mon cœur, comme l'éclair traverse la tempête sans jamais dévier de sa route.</p>
+
+      <p>Je jure d'honorer les enseignements de mes maîtres, de préserver l'héritage transmis par ceux qui ont marché avant moi et de porter leur volonté à travers chacune de mes respirations.</p>
+
+      <p>Je jure de protéger ceux qui ne peuvent se défendre eux-mêmes, de tendre ma lame contre les ténèbres plutôt que contre les innocents.</p>
+
+      <p>Je jure de ne jamais abandonner, même lorsque mon corps vacillera, même lorsque mon esprit sera consumé par le doute, car la Foudre ne connaît ni l'arrêt ni le recul.</p>
+
+      <p>Je jure de rester fidèle à mon cœur, à mes convictions et à la voie que j'ai choisie, quelles que soient les épreuves qui se dresseront devant moi.</p>
+
+      <p>Tant que le tonnerre résonnera dans le ciel et que l'éclair déchirera l'obscurité, je porterai cet héritage avec honneur.</p>
+
+      <p class="serment-final">Par la lumière de l'éclair et par le grondement du tonnerre, je prête aujourd'hui le Serment de la Foudre.</p>
+    </div>
+  </section>
+
+  <div class="retour-zone">
+    <a href="index.html" class="retour lien-foudre element-orage">⟵ Retour au Parchemin</a>
+  </div>
+
+</main>
+
+<script>
+const video = document.getElementById("video-fond");
+const flash = document.querySelector(".flash");
+const elementsOrage = document.querySelectorAll(".element-orage");
+const retour = document.querySelector(".retour");
+
+const timings = [
+  { temps: 4.63, duree: 130 },
+  { temps: 4.80, duree: 130 },
+  { temps: 4.93, duree: 160 },
+  { temps: 5.23, duree: 180 },
+  { temps: 5.67, duree: 220 },
+  { temps: 6.33, duree: 420 },
+  { temps: 6.63, duree: 650 }
+];
+
+let dejaDeclenche = [];
+let extinctionActuelle = null;
+
+function activerHalo(duree) {
+  if (extinctionActuelle) {
+    clearTimeout(extinctionActuelle);
+  }
+
+  flash.style.opacity = "0.55";
+
+  elementsOrage.forEach(element => {
+    element.style.filter =
+      "drop-shadow(0 0 20px #ffd700) drop-shadow(0 0 42px white)";
+  });
+
+  retour.style.boxShadow =
+    "0 0 22px #ffd700, 0 0 42px white";
+
+  extinctionActuelle = setTimeout(() => {
+    flash.style.opacity = "0";
+
+    elementsOrage.forEach(element => {
+      element.style.filter = "none";
+    });
+
+    retour.style.boxShadow = "0 0 18px #ffd700";
+  }, duree);
+}
+
+video.addEventListener("timeupdate", () => {
+  const temps = video.currentTime;
+
+  timings.forEach((eclair, index) => {
+    if (
+      temps >= eclair.temps &&
+      temps <= eclair.temps + 0.15 &&
+      !dejaDeclenche[index]
+    ) {
+      activerHalo(eclair.duree);
+      dejaDeclenche[index] = true;
+    }
+  });
+
+  if (temps < 0.25) {
+    dejaDeclenche = [];
+  }
+});
+
+const liensFoudre = document.querySelectorAll(".lien-foudre");
+const flashTransition = document.getElementById("flash-transition");
+
+liensFoudre.forEach(lien => {
+  lien.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const destination = this.href;
+
+    flashTransition.classList.remove("actif");
+    void flashTransition.offsetWidth;
+    flashTransition.classList.add("actif");
+
+    setTimeout(() => {
+      window.location.href = destination;
+    }, 520);
+  });
+});
+</script>
+
+</body>
+</html>

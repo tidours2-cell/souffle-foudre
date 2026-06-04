@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Origine du Souffle</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  color: white;
+  background: #020614;
+  overflow-x: hidden;
+}
+
+/* VIDÉO */
+#video-fond {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -5;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0, 5, 25, 0.78),
+    rgba(0, 0, 0, 0.88)
+  );
+  z-index: -4;
+}
+
+.aura {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.10), transparent 60%);
+  z-index: -3;
+}
+
+/* LOGO EN HAUT À GAUCHE */
+.symbole-foudre {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 145px;
+  opacity: 0.72;
+  z-index: 5;
+  pointer-events: none;
+  transform: none;
+  filter: none;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 240, 170, 0.28);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.08s ease;
+}
+
+/* FLASH RETOUR */
+#flash-transition {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, white, #ffe98a, rgba(255,255,255,0.15));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999999;
+}
+
+#flash-transition.actif {
+  animation: eclairTransition 0.65s ease forwards;
+}
+
+@keyframes eclairTransition {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  24% { opacity: 0.18; }
+  38% { opacity: 0.95; }
+  58% { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
+/* TITRE IMAGE */
+header {
+  text-align: center;
+  padding-top: 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.titre-origine {
+  width: 760px;
+  max-width: 85vw;
+  display: block;
+  margin: auto;
+  filter: none;
+  pointer-events: none;
+}
+
+/* CONTENU */
+.conteneur {
+  width: 90%;
+  max-width: 1050px;
+  margin: 25px auto 80px;
+  position: relative;
+  z-index: 5;
+}
+
+.parchemin {
+  background:
+    radial-gradient(circle at center, rgba(255,255,230,0.55), transparent 58%),
+    linear-gradient(135deg, #f5dfb3, #d0a45d);
+
+  color: #2a1600;
+  border: 8px double #8a5a16;
+  border-radius: 18px;
+  padding: 55px;
+  box-shadow:
+    inset 0 0 45px rgba(88,48,0,0.35),
+    0 0 35px #ffd700,
+    0 0 70px rgba(255,255,255,0.35);
+}
+
+.parchemin h2 {
+  font-family: 'Yuji Syuku', 'Noto Serif JP', serif;
+  text-align: center;
+  font-size: 42px;
+  color: #4a2600;
+  margin-bottom: 35px;
+  text-shadow:
+    1px 1px 0 #fff4c8,
+    0 0 12px rgba(255,215,0,0.45);
+}
+
+.parchemin p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  line-height: 2;
+  color: #2a1600;
+}
+
+/* RETOUR */
+.retour-zone {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.retour {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Yuji Syuku', 'Noto Serif JP', serif;
+  font-size: 25px;
+  color: #fff3b0;
+  padding: 14px 35px;
+  border: 2px solid #d6a832;
+  background: rgba(0, 10, 25, 0.65);
+  box-shadow: 0 0 18px #ffd700;
+  transition: 0.25s;
+}
+
+.retour:hover {
+  color: white;
+  background: rgba(255, 215, 0, 0.18);
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+  .symbole-foudre {
+    width: 95px;
+    top: 12px;
+    left: 12px;
+  }
+
+  .titre-origine {
+    width: 95vw;
+    margin-top: 25px;
+  }
+
+  .parchemin {
+    padding: 30px;
+  }
+
+  .parchemin h2 {
+    font-size: 31px;
+  }
+
+  .parchemin p {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="video-fond">
+  <source src="orage.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="aura"></div>
+
+<img src="symbole-foudre.png" class="symbole-foudre element-orage" alt="Symbole de la foudre">
+
+<div class="flash"></div>
+<div id="flash-transition"></div>
+
+<header>
+  <img src="Kanji-Origine.png" class="titre-origine element-orage" alt="Origine du Souffle">
+</header>
+
+<main class="conteneur">
+
+  <section class="parchemin">
+    <h2>Le premier grondement</h2>
+
+    <p>
+      Le Souffle de la Foudre est l'une des nombreuses ramifications issues du légendaire Souffle du Soleil, premier art respiratoire jamais créé, là où le Soleil incarnait l'équilibre absolu entre puissance, vitesse, précision et adaptabilité, les générations suivantes cherchèrent à isoler certaines de ses qualités afin de les rendre accessibles à des combattants moins aptes à reproduire sa perfection.
+    </p>
+
+    <p>
+      Parmi ces disciples se trouvaient des guerriers fascinés par l'instant précis où une lame franchit la distance séparant deux adversaires, ils observaient les éclairs qui déchiraient les cieux durant les tempêtes et remarquèrent une similitude entre ce phénomène naturel et la manière dont certains maîtres du Soleil exécutaient leurs attaques les plus rapides, progressivement, ces pratiquants abandonnèrent les mouvements polyvalents du Soleil pour concentrer toute leur discipline sur une seule notion : la vitesse absolue, ainsi naquit ce qui allait devenir le Souffle de la Foudre, héritier direct du Soleil mais spécialisé dans l'art de transformer un unique instant en victoire.
+    </p>
+
+    <p>
+      À l'origine, le Souffle de la Foudre n'était pas destiné à devenir un art indépendant, il représentait simplement une méthode d'entraînement développée par plusieurs disciples du Soleil afin d'améliorer leurs déplacements, cependant, avec les années, cette méthode évolua jusqu'à devenir une école à part entière, les premiers maîtres comprirent qu'il existait des combattants incapables de maîtriser la complexité du Soleil mais parfaitement capables d'exceller dans un domaine spécifique, ils décidèrent alors de bâtir un style entièrement consacré à l'explosivité, à la vitesse de réaction et à la capacité de franchir de longues distances en une fraction de seconde.
+    </p>
+
+    <p>
+      Ce souffle fut donc créé pour ceux qui préféraient l'efficacité d'une frappe décisive à la multiplication des échanges, il récompensait la détermination, la précision et la capacité à agir avant même que l'ennemi ne comprenne ce qui se produisait, chaque mouvement, chaque inspiration et chaque pas furent conçus pour reproduire la brutalité soudaine de l'éclair frappant la terre, là où d'autres styles privilégiaient l'endurance ou l'adaptabilité, la Foudre choisit de concentrer toute sa force dans l'instant le plus bref.
+    </p>
+
+    <p>
+      Contrairement à ce que beaucoup imaginent, le Souffle de la Foudre ne glorifie pas la violence, sa philosophie repose sur l'idée que l'hésitation est l'adversaire le plus dangereux d'un pourfendeur, la foudre ne demande jamais la permission avant de frapper, elle ne doute pas, ne recule pas et ne s'arrête pas au milieu de sa trajectoire, les pratiquants de cette école cherchent donc à reproduire cet état d'esprit, ils apprennent à concentrer toute leur volonté dans un unique mouvement, exécuté avec une conviction absolue.
+    </p>
+
+    <p>
+      Cette voie enseigne également que la peur n'est pas une faiblesse, un véritable utilisateur de la Foudre peut trembler, douter ou craindre la mort, ce qui le distingue est sa capacité à avancer malgré ces sentiments, là réside la véritable signification de l'éclair : traverser les ténèbres sans jamais ralentir, la maîtrise du Souffle de la Foudre n'est pas seulement une question de vitesse physique mais également de force mentale, le sabreur doit apprendre à faire taire le chaos de son esprit pour ne laisser subsister qu'une unique intention : atteindre sa cible.
+    </p>
+
+    <p>
+      Depuis sa création, le Souffle de la Foudre a traversé de nombreuses générations de pourfendeurs, certains furent célébrés comme des héros, d'autres tombèrent dans l'oubli mais tous laissèrent derrière eux une partie de leur expérience, chaque maître ajouta sa propre compréhension du tonnerre à l'art originel, certains perfectionnèrent les déplacements, d'autres développèrent de nouvelles formes ou enseignèrent des méthodes d'entraînement plus exigeantes, grâce à eux, le souffle continua d'évoluer sans jamais perdre son essence.
+    </p>
+
+    <p>
+      Aujourd'hui encore, les disciples de la Foudre portent cet héritage sur leurs épaules, lorsqu'ils dégainent leur lame et exécutent une forme, ils ne représentent pas seulement leur propre force : ils deviennent les héritiers de tous ceux qui ont consacré leur vie à poursuivre la vitesse parfaite, chaque éclair qui traverse le ciel rappelle l'existence de cette voie et chaque génération transmet à la suivante le même enseignement : avancer malgré la peur, frapper malgré le doute et poursuivre sans relâche l'instant parfait où le corps, l'esprit et la lame ne font plus qu'un.
+    </p>
+
+    <p>
+      Ainsi, tant qu'un seul pratiquant continuera de transmettre cette discipline, le grondement du tonnerre ne cessera jamais de résonner à travers les générations, perpétuant l'héritage d'un souffle né du Soleil et façonné par la foudre.
+    </p>
+  </section>
+
+  <div class="retour-zone">
+    <a href="index.html" class="retour lien-foudre element-orage">⟵ Retour au Parchemin</a>
+  </div>
+
+</main>
+
+<script>
+const video = document.getElementById("video-fond");
+const flash = document.querySelector(".flash");
+const elementsOrage = document.querySelectorAll(".element-orage");
+const retour = document.querySelector(".retour");
+
+const timings = [
+  { temps: 4.63, duree: 130 },
+  { temps: 4.80, duree: 130 },
+  { temps: 4.93, duree: 160 },
+  { temps: 5.23, duree: 180 },
+  { temps: 5.67, duree: 220 },
+  { temps: 6.33, duree: 420 },
+  { temps: 6.63, duree: 650 }
+];
+
+let dejaDeclenche = [];
+let extinctionActuelle = null;
+
+function activerHalo(duree) {
+  if (extinctionActuelle) {
+    clearTimeout(extinctionActuelle);
+  }
+
+  flash.style.opacity = "0.55";
+
+  elementsOrage.forEach(element => {
+    element.style.filter =
+      "drop-shadow(0 0 20px #ffd700) drop-shadow(0 0 42px white)";
+  });
+
+  retour.style.boxShadow =
+    "0 0 22px #ffd700, 0 0 42px white";
+
+  extinctionActuelle = setTimeout(() => {
+    flash.style.opacity = "0";
+
+    elementsOrage.forEach(element => {
+      element.style.filter = "none";
+    });
+
+    retour.style.boxShadow = "0 0 18px #ffd700";
+  }, duree);
+}
+
+video.addEventListener("timeupdate", () => {
+  const temps = video.currentTime;
+
+  timings.forEach((eclair, index) => {
+    if (
+      temps >= eclair.temps &&
+      temps <= eclair.temps + 0.15 &&
+      !dejaDeclenche[index]
+    ) {
+      activerHalo(eclair.duree);
+      dejaDeclenche[index] = true;
+    }
+  });
+
+  if (temps < 0.25) {
+    dejaDeclenche = [];
+  }
+});
+
+/* TRANSITION FOUDRE RETOUR */
+const liensFoudre = document.querySelectorAll(".lien-foudre");
+const flashTransition = document.getElementById("flash-transition");
+
+liensFoudre.forEach(lien => {
+  lien.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const destination = this.href;
+
+    flashTransition.classList.remove("actif");
+    void flashTransition.offsetWidth;
+    flashTransition.classList.add("actif");
+
+    setTimeout(() => {
+      window.location.href = destination;
+    }, 520);
+  });
+});
+</script>
+
+</body>
+</html>
